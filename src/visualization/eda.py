@@ -5,7 +5,7 @@ import pandas as pd
 
 
 def plot_eda(df: pd.DataFrame, file_path: str) -> None:
-    """Save bar charts of churn rate by Contract Length and by Support Calls."""
+    """Plot churn rate by contract length and by support calls."""
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     df.groupby("Contract Length")["Churn"].mean().plot.bar(
         ax=axes[0], title="Churn rate by contract length")

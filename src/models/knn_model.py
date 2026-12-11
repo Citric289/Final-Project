@@ -10,7 +10,7 @@ K_VALUES = (1, 5, 11, 21, 31, 51, 75, 101, 151, 201)
 
 
 def train_knn_model(X_train: pd.DataFrame, y_train: pd.Series, k: int) -> Pipeline:
-    """Train a k-NN classifier on standardized features (scaling matters for distances)."""
+    """Fit k-NN on standardized features."""
     model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))
     return model.fit(X_train, y_train)
 
@@ -18,11 +18,7 @@ def train_knn_model(X_train: pd.DataFrame, y_train: pd.Series, k: int) -> Pipeli
 def assess_k_values(X_train: pd.DataFrame, y_train: pd.Series,
                     X_val: pd.DataFrame, y_val: pd.Series,
                     ks=K_VALUES, n_eval: int = 20000) -> dict:
-    """Return {k: validation AUC} for each k.
-
-    To keep the search fast, each k is scored on a fixed random subsample of
-    `n_eval` validation rows; the chosen model is still evaluated on all of them.
-    """
+    """Return {k: validation AUC}. Scored on a sample of n_eval validation rows so it runs faster."""
     sub = X_val.sample(n=min(n_eval, len(X_val)), random_state=SEED).index
     scores = {}
     for k in ks:

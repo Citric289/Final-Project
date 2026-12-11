@@ -1,8 +1,8 @@
 # Customer Churn Prediction
 
-Final project (Kaggle modeling competition): predict the probability that a customer churns.
-Four models are trained and compared on a held-out validation set: a rule-based baseline,
-k-NN (with a search over k), a decision tree, and gradient boosting.
+Final project for the Kaggle modeling competition. The goal is to predict the probability that a customer churns.
+I compare four models on a held-out validation set: a rule-based baseline, k-NN (searching over k),
+a decision tree, and gradient boosting.
 
 ## Project layout
 
@@ -34,8 +34,8 @@ k-NN (with a search over k), a decision tree, and gradient boosting.
         └── performance.py  # Confusion matrices, metrics, ROC curves
 ```
 
-`main.py` imports the modules in `src/` and runs them in order, printing each step.
-The notebook is not part of the pipeline.
+`main.py` imports the modules in `src/` and runs them in order, printing each step as it goes.
+The notebook was only for exploring and isn't part of the pipeline.
 
 ## Running the project
 
@@ -48,14 +48,14 @@ pip install -r requirements.txt
 python main.py
 ```
 
-It takes several minutes (mostly the k-NN search and gradient boosting). Plots are saved to
-`results/` instead of being shown in windows. The random seed is fixed at 123.
+It takes a few minutes, mostly the k-NN search and gradient boosting. Plots are saved to
+`results/` rather than shown in windows. The random seed is 123.
 
 ## Method
 
 - **Cleaning:** "none" in `Support Calls` becomes 0. Days between the due and payment dates
   (`calc_delay`) and the day of year of each date are computed.
-- **Dropped:** `Customer Status` leaks the target, so it is not used.
+- **Dropped:** `Customer Status` leaks the target, so I left it out.
 - **Features:** Age, Tenure, Usage Frequency, Support Calls, Total Spend, Last Interaction,
   `calc_delay`, the two day-of-year columns, and one-hot encoded Gender and Contract Length.
 - **Missing values:** filled with medians from the training split only (no leakage).

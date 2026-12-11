@@ -4,12 +4,12 @@ import pandas as pd
 
 
 def load_dataset(file_path: str) -> pd.DataFrame:
-    """Load a CSV file into a DataFrame."""
+    """Read a CSV."""
     return pd.read_csv(file_path)
 
 
 def save_dataset(df: pd.DataFrame, file_path: str) -> None:
-    """Save a DataFrame to CSV, creating the folder if needed."""
+    """Write a CSV, making the folder if needed."""
     Path(file_path).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(file_path, index=False)
 

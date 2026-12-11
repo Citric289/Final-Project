@@ -1,4 +1,4 @@
-"""Validation metrics, confusion matrices, ROC curves, k-sweep plot."""
+"""Validation metrics and plots."""
 import re
 from pathlib import Path
 
@@ -10,7 +10,7 @@ from sklearn.metrics import (ConfusionMatrixDisplay, accuracy_score, confusion_m
 
 
 def plot_confusion_matrices(y_true: pd.Series, preds: dict, out_dir: Path) -> None:
-    """Save one confusion matrix per model. `preds` is {model name: predictions}."""
+    """Save a confusion matrix for each model."""
     for name, pred in preds.items():
         ConfusionMatrixDisplay.from_predictions(y_true, pred)
         plt.title(f"Confusion matrix: {name}")
@@ -21,8 +21,7 @@ def plot_confusion_matrices(y_true: pd.Series, preds: dict, out_dir: Path) -> No
 
 def plot_performance_comparison(y_true: pd.Series, preds: dict, probs: dict,
                                 out_dir: Path) -> pd.DataFrame:
-    """Compute accuracy/precision/recall/specificity/F1/AUC for each model, save the
-    table as CSV and a bar chart, and return the table."""
+    """Compute the metrics for each model, save them as a CSV and bar chart, return the table."""
     rows = {}
     for name, pred in preds.items():
         tn, fp, fn, tp = confusion_matrix(y_true, pred).ravel()
@@ -43,7 +42,7 @@ def plot_performance_comparison(y_true: pd.Series, preds: dict, probs: dict,
 
 
 def plot_roc_curve(y_true: pd.Series, prob, label: str) -> float:
-    """Add one ROC curve (labelled with its AUC) to the current figure; return the AUC."""
+    """Add one ROC curve to the current figure and return its AUC."""
     fpr, tpr, _ = roc_curve(y_true, prob)
     auc = roc_auc_score(y_true, prob)
     plt.plot(fpr, tpr, label=f"{label} (AUC = {auc:.3f})")
@@ -51,7 +50,7 @@ def plot_roc_curve(y_true: pd.Series, prob, label: str) -> float:
 
 
 def save_roc_plot(path: Path) -> None:
-    """Finish the current ROC figure (diagonal, labels, legend) and save it."""
+    """Label and save the ROC figure."""
     plt.plot([0, 1], [0, 1], "k--")
     plt.xlabel("False positive rate")
     plt.ylabel("True positive rate")
@@ -62,7 +61,7 @@ def save_roc_plot(path: Path) -> None:
 
 
 def plot_k_sweep(scores: dict, out_path: Path) -> None:
-    """Plot validation AUC against k for k-NN."""
+    """Plot validation AUC against k."""
     plt.figure()
     plt.plot(list(scores), list(scores.values()), marker="o")
     plt.xlabel("k")

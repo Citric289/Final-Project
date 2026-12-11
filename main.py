@@ -2,8 +2,8 @@ from pathlib import Path
 
 import matplotlib
 
-matplotlib.use("Agg")  # save plots to results/ instead of opening windows
-import matplotlib.pyplot as plt  # noqa: E402
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 from src.data.load_data import load_dataset, save_dataset
 from src.data.preprocess import clean_dataset, fill_missing
